@@ -1,0 +1,570 @@
+<DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+<title>کتابخانه سحر</title>
+    <style> 
+        body {
+            background-color: #f5f0e8;
+            font-family: tahoma,sans-serif;
+            text-align: center;
+            margin: 0;
+            color:#263859 ;
+        }
+          nav {
+            background-color: #087e8b;
+            padding: 15px;
+          }
+        nav a { 
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-size: 16px;
+        }
+        h1 {
+           color: #263859;
+           font-size: 40px;
+           margin: 35px; 
+           font-weight: bold;   
+        }
+         section {
+            background-color: white;
+            margin: 25px;
+            padding: 25px;
+            border-radius: 16px;
+         }
+        section div {
+            background-color: #FFFFFF;
+            padding: 15px;
+            margin: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+         section div:hover{
+             transform: translatey(-5px);
+            }
+        h2 {color: #087E8B;}
+        h3{color: #b08d57;
+        font-size: 22px;}
+        footer {
+            background-color: #263859;
+            color: white;
+            padding: 18px;
+            margin-top: 30px;
+        }
+        section img {
+            width: 150px;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        input {
+            padding: 12px;
+            width: 250px;
+            border: 1px solid #087E8B;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+        button {
+            background-color: #087E8B;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .hidden {
+            display: none;
+        }
+        #bookTitle,
+#bookAuthor,
+#bookLanguage {
+    width: 80%;
+    padding: 12px;
+    margin: 8px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+#bookList button,
+section button {
+    background-color: #087E8B;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+#bookList button:hover,
+section button:hover {
+    background-color: #065F68;
+}
+#bookTitle:focus,
+#bookAuthor:focus,
+#bookLanguage:focus {
+    outline: none;
+    border: 2px solid #087E8B;
+    box-shadow: 0 0 5px rgba(8, 126, 139, 0.3);
+}
+.book {
+    position: relative;
+    display: inline-block;
+    width: 220px;
+    vertical-align: top;
+    text-align: center;
+    margin: 15px;
+    padding: 20px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+    transition: 0.3s;
+}
+
+.book:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+.book img {
+    width: 150;
+height: 210px;
+object-fit: cover;
+border-radius: 10px;
+margin-bottom: 10px;
+}
+.book h3 {
+    color: #087E8B;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+.book p {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.8;
+}
+#bookList button {
+    background-color: #087E8B;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    margin: 8px;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#bookList button:hover {
+    background-color: #065F68;
+    transform: translateY(-3px);
+}
+section:target {
+    border: 3px solid #087E8B;
+    box-shadow: 0 0 15px rgba(8, 126, 139, 0.3);
+    transform: translateY(-5px);
+    transition: 0.3s;
+}
+#about {
+    background-color: white;
+    padding: 30px;
+    margin: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+#about h2 {
+    color: #263859;
+    margin-bottom: 20px;
+}
+
+#about p {
+    color: #444;
+    font-size: 16px;
+    line-height: 2;
+    max-width: 750px;
+    margin: auto;
+}
+#contact {
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+#contact h2 {
+    color: #263859;
+    margin-bottom: 20px;
+}
+
+#contact p {
+    color: #444;
+    font-size: 16px;
+    line-height: 2;
+}
+
+#contact a {
+    color: #087E8B;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#contact a:hover {
+    text-decoration: underline;
+}
+footer p {
+    direction: ltr;
+    text-align: center;
+    unicode-bidi: isolate;
+}
+.favorite-btn {
+    position: absolute;
+    top: 35px !important;
+    transform: scale(1.5);
+    right: 20px;
+    background: transparent !important;
+    color: #777 !important;
+    border: none !important;
+    border-radius: 0;
+    font-size: 68px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+line-height: 1;
+    font-weight: bold;
+    cursor: pointer;
+    width: auto;
+    height: auto;
+    box-shadow: none;
+    transition: 0.3s;
+}
+.favorite-btn.active {
+    color: red !important;
+}
+
+.favorite-btn:hover {
+    transform: scale(1.15);
+}
+    </style>
+</head>
+<body>
+    <nav>
+    <a href="#Home">Home</a>
+    <a href="#bookList">Books</a>
+    <a href="#categories">Categories</a>
+    <a href="#about">About Us</a>   
+    <a href="#contact">Contact</a>
+</nav>
+<h1 id="Home">Welcome to SaharLibrary</h1>
+<div>
+    <input type="text" id="searchInput"
+    placeholder="search for a book...">
+    <button onclick="searchBooks()">search</button>
+</div>
+
+<p>اینجا دنیای زیبای کتاب هاست</p>
+<section>
+   <h2>Add a New Book</h2>
+
+<input type="text" id="bookTitle" placeholder="Book Title">
+<br><br>
+
+<input type="text" id="bookAuthor" placeholder="Author Name">
+<br><br>
+
+<input type="text" id="bookLanguage" placeholder="Language">
+<br><br>
+
+<label>Book Cover Image:</label>
+<br><br>
+<input type="file" id="bookImage" accept="image/*">
+<br><br>
+<button onclick="addBook()">Add Book</button>
+</section>
+<section id="bookList">
+ <h2>Our Books</h2>   
+ <p dir="ltr">Explore our collection of Persian and English books.</p>
+ <p id="totalBooks">totalBooks: 0</p>
+ <button
+ onclick="filterBooks('all')">all Books</button>
+ <button
+ onclick="filterBooks('Persian')">Persian Books</button> 
+ <button
+ onclick="filterBooks('English')">English Books</button>
+ <div class="book">
+ <h3>گلستان سعدی</h3> 
+ <p>تست امتیاز</p>
+ <button class="favorite-btn" onclick="toggleFavorite(this)">♡</button>
+ <img src="golestan.jpg.jpg" alt="جلد کتاب گلستان سعدی" width="150"> 
+ <p>کتاب ارزشمند ادبیات فارسی</p>
+ <p>Author: Saadi</p>
+ <p>Language: Persian</p>
+ <button
+ onclick="borrowBook(this)">borrowBook</button>
+ </div>
+ <div class="book">
+ <h3>Harry potter</h3>
+
+ <img src="harrypotter.jpg.jpg" alt="harrypotter Book Cover" width="150">
+ <p dir="ltr">A magical adventure story.</p> 
+ <p>Author: J.K. Rowling</p> 
+ <p>Language: English</p> 
+ <button
+ onclick="borrowBook(this)">borrowBook</button>
+ </div> 
+</section>
+<section id="categories">
+<h2>Categories</h2> 
+<p>Persian Books</p>
+<p>English Books</p>
+</section>
+<section id="about">  
+<h2>About Us</h2>
+<p dir="ltr"> Sahar Library is an online library designed for book lovers.
+ It provides a collection of Persian and English books, making it easy for users to explore, search, and borrow their favorite books.
+</p>
+
+</section>
+<section id="contact">
+<h2>Contact Us</h2>
+<p dir="ltr">We'd love to hear from you! For any questions, feedback, or suggestions, feel free to contact us via email.</p>
+<p>Email:
+<a
+href="mailto:@SaharLibrary.com">
+@SaharLibrary.com 
+</a>
+</p>   
+</section>
+<script>
+   function filterBooks(language) {
+    let books = document.querySelectorAll("#bookList .book");
+
+    books.forEach(function(book) {
+        let text = book.textContent.toLowerCase();
+
+        if (language === "all" ||
+            text.includes(language.toLowerCase())) {
+            book.style.display = "inline-block";
+        } else {
+            book.style.display = "none";
+        }
+    });
+}
+    function searchBooks() {
+
+    let input = document.getElementById("searchInput").value.toLowerCase().trim();
+
+    let books = document.querySelectorAll("#bookList .book");
+
+    books.forEach(function(book) {
+
+        let title = book.querySelector("h3").textContent.toLowerCase().trim();
+
+        if (title.includes(input)) {
+            book.style.display = "inline-block";
+        } else {
+            book.style.display = "none";
+        }
+
+    });
+
+}
+function addBook() {
+    let title = document.getElementById("bookTitle").value;
+    let author = document.getElementById("bookAuthor").value;
+    let language = document.getElementById("bookLanguage").value;
+    let imageFile = document.getElementById("bookImage").files[0];
+
+    if (title === "" || author === "" || language === "") {
+        alert("Please fill in all fields!");
+        return;
+    }
+
+    let booksSection = document.getElementById("bookList");
+
+    let newBook = document.createElement("div");
+    newBook.classList.add("book");
+
+    newBook.innerHTML = ` <button class="favorite-btn" onclick="toggleFavorite(this)">♡</button>
+        <h3>${title}</h3>
+        <p>Author: ${author}</p>
+        <p>Language: ${language}</p>
+        <div class="rating">
+    <span onclick="rateBook(this, 1)">☆</span>
+    <span onclick="rateBook(this, 2)">☆</span>
+    <span onclick="rateBook(this, 3)">☆</span>
+    <span onclick="rateBook(this, 4)">☆</span>
+    <span onclick="rateBook(this, 5)">☆</span>
+</div>
+        <button
+        onclick="borrowBook(this)">Borrow Book</button>
+        <button
+        onclick="this.parentElement.remove();saveBooks();updateBookCount();">Delete</button>
+        <button
+        onclick="editBook(this)">Edit</button> 
+    `;
+if (imageFile) {
+    let reader = new FileReader();
+
+    reader.onload = function() {
+        let bookImage = document.createElement("img");
+        bookImage.src = reader.result;
+        bookImage.alt = "Book Cover";
+        newBook.insertBefore(bookImage, newBook.querySelector("h3"));
+
+        booksSection.appendChild(newBook);
+        saveBooks();
+        updateBookCount();
+        document.getElementById("bookTitle").value = "";
+document.getElementById("bookAuthor").value = "";
+document.getElementById("bookLanguage").value = "";
+document.getElementById("bookImage").value = "";
+    };
+
+    reader.readAsDataURL(imageFile);
+} else {
+    booksSection.appendChild(newBook);
+    saveBooks();
+    updateBookCount();
+     document.getElementById("bookTitle").value = "";
+    document.getElementById("bookAuthor").value = "";
+    document.getElementById("bookLanguage").value = "";
+    document.getElementById("bookImage").value = "";
+}
+   
+}
+function editBook(button) {
+    let book = button.parentElement;
+    let title = book.querySelector("h3");
+    let paragraphs = book.querySelectorAll("p");
+
+    let newTitle = prompt("Enter new book title:", title.textContent);
+    if (newTitle === null) return;
+
+    let newAuthor = prompt("Enter new author:", paragraphs[0].textContent.replace("Author: ", ""));
+    if (newAuthor === null) return;
+
+    let newLanguage = prompt("Enter new language:", paragraphs[1].textContent.replace("Language: ", ""));
+    if (newLanguage === null) return;
+    title.textContent = newTitle;
+    paragraphs[0].textContent = "Author: " + newAuthor;
+    paragraphs[1].textContent = "Language: " + newLanguage;
+     saveBooks();
+     updateBookCount();
+}     
+function saveBooks() {
+    let books = document.querySelectorAll("#bookList .book");
+
+    let savedBooks = Array.from(books).map(function(book) {
+        let copy = book.cloneNode(true);
+        copy.classList.remove("hidden");
+        return copy.outerHTML;
+    });
+
+    localStorage.setItem("books", JSON.stringify(savedBooks));
+}
+function loadBooks() {
+    let savedBooks = JSON.parse(localStorage.getItem("books")) || [];
+    let booksSection = document.getElementById("bookList");
+
+    if (savedBooks.length > 0) {
+        booksSection.querySelectorAll(".book").forEach(function(book) {
+            book.remove();
+        });
+
+        savedBooks.forEach(function(bookHTML) {
+
+    if (!bookHTML.includes("favorite-btn")) {
+        bookHTML = bookHTML.replace(
+            '<h3>',
+            '<button class="favorite-btn" onclick="toggleFavorite(this)">♡</button><h3>'
+        );
+    }
+
+    booksSection.insertAdjacentHTML("beforeend", bookHTML);
+
+});
+        };
+    }
+    function loadFavorites() {
+    let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+    let buttons = document.querySelectorAll(".favorite-btn");
+
+    buttons.forEach(function(button, index) {
+        if (favorites.includes(button.parentElement.querySelector("h3").textContent)) {
+            button.classList.add("active");
+            button.textContent = "♥";
+        }
+    });
+}
+window.onload = function() {
+    loadBooks();
+    loadFavorites();
+    updateBookCount();
+};
+function borrowBook(button) {
+   if (button.textContent === "Borrowed") {
+    button.textContent = "Borrow Book";
+
+    let borrowerInfo = button.parentElement.querySelector(".borrowerName");
+    if (borrowerInfo) {
+        borrowerInfo.remove();
+    }
+
+    alert("Book returned successfully!");
+}
+     else {
+        let borrowerName = prompt("Please enter your name:");
+
+        if (borrowerName === null || borrowerName.trim() === "") {
+            alert("Please enter your name!");
+            return;
+        }
+
+       button.textContent = "Borrowed";
+
+let borrowerInfo = document.createElement("p");
+borrowerInfo.className = "borrowerName";
+borrowerInfo.textContent = "Borrowed by: " + borrowerName;
+
+button.parentElement.appendChild(borrowerInfo);
+        alert("Book borrowed successfully by " + borrowerName);
+    }
+
+    button.disabled = false;
+    saveBooks();
+}
+function updateBookCount() {
+    let books = document.querySelectorAll("#bookList .book");
+    document.getElementById("totalBooks").textContent =
+        "Total Books: " + books.length;
+}
+function toggleFavorite(button) {
+    button.classList.toggle("active");
+
+    let title = button.parentElement.querySelector("h3").textContent;
+    let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+    if (button.classList.contains("active")) {
+        button.textContent = "♥";
+
+        if (!favorites.includes(title)) {
+            favorites.push(title);
+        }
+    } else {
+        button.textContent = "♡";
+        favorites = favorites.filter(function(item) {
+            return item !== title;
+        });
+    }
+
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+}
+
+</script>
+<footer>
+    <h3>Sahar Library</h3>
+    <p>Your world of books and knowledge.</p>
+    <p>© 2026 Sahar Library. All rights reserved.</p>
+</footer>
+</body>
+</html>
